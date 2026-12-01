@@ -18,7 +18,7 @@ Awesome-Dit-Cache
 
 同时也欢迎大家贡献本项目未收录的论文、开源实现。提供新的仓库信息请发起 PR，并按照本项目的格式提供仓库链接、arXiv 编号、会议、简介等信息，感谢～
 
-> **最近核验：2026-11-15**。本次补充 2026-10-10 至 2026-11-12 的 **20 篇** cache / reuse 工作，覆盖预测、后验校正、多粒度、AR 视频 KV 管理与服务级复用。论文标题、日期、代码状态和筛选说明见 [本次检索记录](docs/research-update-2026-11-15.md)。
+> **最近核验：2026-12-01**。本次新增首次提交于 2026-11-15 至 2026-11-29 的 **10 篇** cache / reuse 工作：FastLayered、CH-Cache、CCache、TORE、D3-Cache、GuideCache、CalibCache、ScoutCache、LRQ-Cache、TileCache；另补一篇 11 月 30 日的跨任务加速综述。覆盖图层速度预测、误差校准、文字保真、少步 AR 视频及缓存压缩服务。论文日期、代码状态、适用条件与指标口径见 [本次检索记录](docs/research-update-2026-12-01.md)；[上一轮记录](docs/research-update-2026-11-15.md)保留历史核验结果。
 
 ## About
 
@@ -220,8 +220,20 @@ Awesome-Dit-Cache
 | **IdealCache** | NeurIPS 2026 | Qwen-Image / Qwen-Image-Edit / HunyuanVideo | Ideal-trajectory schedule search | 6.35× / 5.84× / 4.32× | [2611.10340](https://arxiv.org/abs/2611.10340) | - |
 | **FADE** | NeurIPS 2026 | Multi-architecture DiT | Fractional anomalous-dynamics forecasting | 论文报告 SOTA 加速，未给统一倍数 | [2611.10514](https://arxiv.org/abs/2611.10514) | [project page](https://youngkinlon.github.io/fade-project-page/) |
 | **MG-Cache** | Pacific Graphics 2026 | DiT / HunyuanVideo | Offline timestep profiling + adaptive layer cache | 最高 4.18×（HunyuanVideo） | [2611.11365](https://arxiv.org/abs/2611.11365) | - |
+| **TileCache** | 2026 preprint | FLUX.2 base / distilled FLUX.2 / Qwen-Image-Edit | Cross-round activation compression + serving scheduler | 编辑请求 2.4–4.5×；90% SLO 下可承载到达率 >2×（4×H100 服务口径） | [2611.20246](https://arxiv.org/abs/2611.20246) | 未找到官方代码链接 |
+| **ScoutCache** | 2026 preprint | Self-Forcing / LongLive | Conditional readout + selective KV reading / construction | 最高 2.28× / 1.86× | [2611.21038](https://arxiv.org/abs/2611.21038) | 未找到官方代码链接 |
+| **CalibCache** | 2026 preprint | FLUX.1-dev / Qwen-Image / DiT-XL/2 | Offline scalar calibration of feature acceleration | FLUX 2.86× 去噪加速（20 步，N=5） | [2611.25296](https://arxiv.org/abs/2611.25296) | 未找到官方代码链接 |
+| **GuideCache** | 2026 preprint | Z-Image / Qwen-Image（显式双分支 CFG） | Token-wise guidance-error selection + partial recomputation | 约 2.4× FLOPs 缩减下恢复 prompt fidelity；非 latency 倍数 | [2611.25382](https://arxiv.org/abs/2611.25382) | 未找到官方代码链接 |
+| **D3-Cache** | 2026 preprint | FLUX.1-dev / HiDream-I1-full / HunyuanVideo / Wan2.1-1.3B | Velocity DMD forecast + horizon-aware refresh | 2.6–3.8×；额外显存很小 | [2611.25689](https://arxiv.org/abs/2611.25689) | 未找到官方代码链接 |
+| **LRQ-Cache** | 2026 preprint | HunyuanVideo / Wan2.1 + TeaCache / TaylorSeer / ScalingCache | Low-rank + quantized feature-cache storage | 预测缓存压缩 42–71×；相对 CPU-offloaded native cache 2.7–5.9× | [2611.32345](https://arxiv.org/abs/2611.32345) | 未找到官方代码链接 |
+| **TORE** | 2026 preprint | FLUX.1-dev / Wan2.1 | Token-wise Taylor order from residual-error estimates | 4.31× / 4.18× latency speedup | [2611.34261](https://arxiv.org/abs/2611.34261) | 未找到官方代码链接 |
+| **CH-Cache** | 2026 preprint | FLUX.1-dev / SD3.5-Large | Chebyshev–Hermite fusion + budgeted refresh | 等 NFE 保真度提升；FLUX NFE=10 比 RACER PSNR +0.57 dB | [2611.37217](https://arxiv.org/abs/2611.37217) | 未找到官方代码链接 |
+| **CCache / Conformal Cache** | 2026 preprint | FLUX.1-dev / Wan2.1-1.3B / Wan2.1-14B | Conformal proxy-error calibration + adaptive refresh | 相近加速比下改善质量；需校准样本 | [2611.37574](https://arxiv.org/abs/2611.37574) | [Wu-Wenxiao/CCache](https://github.com/Wu-Wenxiao/CCache)（声明地址，公开访问 404） |
+| **FastLayered** | 2026 preprint | Qwen-Image-Layered | Composite-guided layer-velocity calibration | 最高 5.44×（相对 50 步，主实验输出 4 层） | [2611.39707](https://arxiv.org/abs/2611.39707) | 未找到官方代码链接 |
 
-> 备注：算法类数字为各论文所报告配置，质量损失与比较基线需结合各条目阅读，未在本仓库复现；FlashDiff 的 RCT 包含在线排队/调度收益；Kaleido 基于 16nm RTL / cycle-level 仿真，CODA 基于 RTX 4090 profiling + Ramulator / NMP RTL 建模，DSTAR 基于专用加速器实现与 A100 / SOTA accelerator 对比，均非实芯片测量；DiTango 的加速比来自多节点并行系统端到端测量。这几类数字不能与单卡算法 latency 直接横比。CachedSearch 的数字是 test-time search **预算-收益**口径，不是单次生成延迟。`未开源`状态核验于 **2026-07-19**；2026Q3 新增条目的代码仓库核验于 **2026-08-08**（当时 RACER / EVO / HeadCast 已公开，EchoCache 尚未公开）；**2026-10-08** 复查确认 EchoCache 已公开实现。本次 28 篇条目的代码状态按该日 GitHub 公共元数据与文件树核验；“项目占位 / 空仓库 / 404”均不等于已发布实现。无统一倍数者保留为定性结果，不由 FLOPs / compute reduction 推算 wall-clock speedup。
+> 备注：算法类数字为各论文所报告配置，质量损失与比较基线需结合各条目阅读，未在本仓库复现；FlashDiff 的 RCT 包含在线排队/调度收益；Kaleido 基于 16nm RTL / cycle-level 仿真，CODA 基于 RTX 4090 profiling + Ramulator / NMP RTL 建模，DSTAR 基于专用加速器实现与 A100 / SOTA accelerator 对比，均非实芯片测量；DiTango 的加速比来自多节点并行系统端到端测量。这几类数字不能与单卡算法 latency 直接横比。CachedSearch 的数字是 test-time search **预算-收益**口径，不是单次生成延迟。`未开源`状态核验于 **2026-07-19**；2026Q3 新增条目的代码仓库核验于 **2026-08-08**（当时 RACER / EVO / HeadCast 已公开，EchoCache 尚未公开）；**2026-10-08** 复查确认 EchoCache 已公开实现。2026-10-08 新增的 28 篇条目的代码状态按当日 GitHub 公共元数据与文件树核验；“项目占位 / 空仓库 / 404”均不等于已发布实现。无统一倍数者保留为定性结果，不由 FLOPs / compute reduction 推算 wall-clock speedup。
+
+> **2026-12-01 增补口径**：本轮 10 篇的代码状态以当日论文全文与公开仓库检索为准；未找到官方链接不等于代码不存在，CCache 的声明地址返回 404。CH-Cache 比较固定 NFE 下的保真度，GuideCache 的约 2.4× 指 FLOPs 缩减，LRQ-Cache 同时报告缓存压缩和相对 CPU offload 的 latency，TileCache 报告多请求服务收益；不可混为同一加速排名。CCache / CalibCache 无需更新生成模型权重，但需要离线校准。
 
 ### 1.2 演化时间线
 
@@ -256,6 +268,8 @@ Awesome-Dit-Cache
 2026Q4  TGuide / FSC / BeziCast / AlignCache / SoftCache / SpecKCast / PoSTCache (历史轨迹 / 频率步 / Bézier / 闭环校准 / soft step / Kalman / 后验平滑)
 2026Q4  FreezePlan / CAVC / RECAP / SAKURA / Z-Cache              (空间冻结 / 音视频非对称 / 稀疏-层级互校 / 移动端 KV / 自反思校正)
 2026Q4  Phantom / PreSTP / ReelCache / IdealCache / FADE / MG-Cache (硬件时序 cache / 时空 token / KV 管理 / 理想轨迹 / 分数阶预测 / 多粒度)
+2026Q4  TileCache / ScoutCache / CalibCache / GuideCache             (跨轮缓存服务 / 少步 AR 三路复用 / 二阶差分校准 / CFG 文字保护)
+2026Q4  D3-Cache / LRQ-Cache / TORE / CH-Cache / CCache / FastLayered (DMD 速度预测 / 缓存压缩 / token 选阶 / 双基融合 / conformal 校准 / 图层速度校准)
 ```
 
 ## 2. 按缓存 / 复用粒度分类（What is cached or reused）
@@ -309,6 +323,10 @@ Awesome-Dit-Cache
 | **HybridFF** | 多基函数拟合的历史 feature | Predictive（multi-basis MLS fusion） |
 | **Unexpired Plan** | 基础加速器的 cached state + 尚未到期的上一段 action plan | Plan-deviation monitor for reuse |
 | **MORCA** | 整步 feature；latent-aware reuse / recompute | Latent-aware offline-to-online RL scheduling |
+| **D3-Cache** | 短历史中的精确 velocity | DMD 外推 scheduler 消费的输出，按预测跨度与观测误差刷新 |
+| **FastLayered** | 最近两次 full evaluation 的各层 velocity | 输入图像引导 composite velocity，再校准输出图层的方向与幅值 |
+| **CCache / Conformal Cache** | 基础 cache 的整步 feature；附加 proxy–oracle gap 校准统计 | 单侧上界校正代理误差，控制 refresh / reuse 决策 |
+| **ScoutCache**（去噪部分） | 已知 clean latent / noise 状态与浅层变化 | Conditional Denoising Readout 估计中间去噪更新 |
 
 ### 2.2 Block Cache（Transformer Block 输出）
 
@@ -338,6 +356,7 @@ Awesome-Dit-Cache
 | **SCR / Spectral-Guided Diffusion** | 冻结 residual branch 的缓存增量 |
 | **ManifoldCache** | 约束流形扩散的 block 状态 |
 | **Koopman Observers** | deep feature 预测状态 + 新算 shallow feature 观测 |
+| **CH-Cache** | full step 的 block 输出 anchors；预测最后缓存 block 的 image-token feature，后接原 output head |
 
 ### 2.3 Attention Cache（注意力模块）
 
@@ -358,6 +377,9 @@ Awesome-Dit-Cache
 | **FlashForward** | 每个 denoising stage 已生成的 in-flight KV |
 | **DeCoPrune** | 高 denoising-discrepancy token 的长期 KV |
 | **MC-Sparse** | query groups / KV selection indices / dense–sparse residual |
+| **ScoutCache**（KV 部分） | 历史 KV 与跨 chunk 可复用状态；按 head / layer 分配读取预算，按内容和空间覆盖构建稀疏缓存 |
+| **GuideCache**（部分重算） | 未重算 token 的 anchor K/V，为选中 query token 的 CFG 双分支局部 forward 提供上下文 |
+| **LRQ-Cache**（attention 部分） | 已有 attention feature cache 的低秩量化因子，在复用时重建特征 |
 
 ### 2.4 MLP / FFN Cache
 
@@ -368,6 +390,7 @@ Awesome-Dit-Cache
 | **FEB-Cache** (MLP 分支) | 早期阶段的 MLP 输出（高频细节）|
 | **FORA** (MLP 部分) | MLP 在固定区间内复用 |
 | **CODA** (cache path) | 复用跨时步 FFN 输出；对应的 memory-bound cache operator 与 xPU dense compute 解耦并流水重叠 |
+| **LRQ-Cache**（MLP 部分） | 压缩预测缓存中 MLP 输出及历史差分的存储表示，沿用原缓存机制 |
 
 ### 2.5 Fine-Grained Cache（token / region / channel）
 
@@ -395,6 +418,10 @@ Awesome-Dit-Cache
 | **GeoCache** | 几何对应表面点的 clean-signal 增量 |
 | **RegionCache** | 相邻编辑轮次中未改变区域的 diffusion states |
 | **Carnator** | 历史 latent trajectories + sparse attention connectivity |
+| **TORE** | 全模型 residual 的 token 级历史，用估计误差为每个 token 预选 Taylor 阶数 |
+| **GuideCache** | token 级共享预测与 guidance 历史，选择高 guidance-error token 重算双分支 |
+| **ScoutCache**（空间选择） | 按内容信息量和空间覆盖保留的 KV token 子集 |
+| **TileCache** | 跨编辑轮次的压缩激活，支持按后续编辑 mask 选择性读取与复用 |
 
 ### 2.6 Frequency-Band Cache（频带分解）
 
@@ -418,6 +445,7 @@ Awesome-Dit-Cache
 | **CFG-Cache** (FasterCache 子模块) | uncond 分支跨步复用 |
 | **FasterCache** (CFG 频域分解) | 把 CFG 差异按频域分开缓存 |
 | **RA-CFGCache** | conditional / unconditional 两分支 feature 或 prediction |
+| **GuideCache** | 分离缓存 unconditional shared part 与 conditional–unconditional guidance；高风险 token 重算双分支 |
 
 ### 2.8 Residual Cache（层间残差）
 
@@ -442,6 +470,8 @@ Awesome-Dit-Cache
 | **RACER** | 对不确定的 forecast 残差做**收缩**（向最近实算特征插值），有确定性误差界 |
 | **WorldDynCache** | latent transition 的近似缺陷（approximation defect）作风险量，用 exact anchor 反事实校准 |
 | **WAMachine** | 跨 replan / 时步 / 层保留的 trajectory 与 residual 状态 |
+| **CalibCache** | cached / full feature 的二阶差分及标量校准映射；校正后的 residual 写入 reuse buffer |
+| **TORE** | full-model residual 的历史与有限差分导数，分别估计截断误差和导数误差 |
 
 ### 2.9 缓存 / 复用粒度 × 调度策略 交叉矩阵
 
@@ -449,20 +479,22 @@ Awesome-Dit-Cache
 
 | 粒度 \ 策略 | Static | Timestep-Adaptive | Layer-Adaptive | Predictive | Fine-Grained | Frequency-Aware | CFG | Hybrid |
 |-------------|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| **Step Cache**       | DeepCache / FORA / ECAD ◆ / GPH ◆ | TeaCache / FBCache / MagCache / EasyCache / ERTACache / ProCache / ScalingCache / SenCache / AdaCorrection / SoftCap / ACID / OnlineCache ◆ / BAG / GCache / EpaCache / DriveCache / MORCA ◆ | — | TaylorSeer / HiCache / AB-Cache / FoCa / SpeCa / DisCa / SVD-Cache / MeanCache / Spectrum / PrediT / LESA / RFC / L2P-Cache / LearniBridge / FeatFix / RACER ◆ / LinCa / ChebBooster / BaryCache / GP-Refiner / HybridFF / SpectralCache (World Models) ◆ | — | — | — | FasterCache ○ / Chorus (inter-req) ○ / CachedSearch (test-time search) ○ / EchoCache (cross-modal) ○ / WorldDynCache ○ / AutoTarget / Unexpired Plan / ParaAnya ◆ |
-| **Block Cache**      | Δ-DiT ◆ / SCR ◆ | Cache Me if You Can / BlockDance / TimeMask ◆ | DBCache / Skip-DiT / HarmoniCa / ProfilingDiT / GoCache / DiffSparse / SODA / EVO / **LayerCache** ◆ / ManifoldCache ◆ | FeatFix (block-level 精确校正) ○ / Koopman Observers ◆ | — | — | — | BWCache ○ / X-Cache (AR-chunk) ○ / PreciseCache ○ / SyncCache ○ / OmniCache ○ |
-| **Attention Cache**  | T-GATE ◆ | — | — | — | DSTAR (sparse attn reuse) ○ / DiTango (partition) ○ / HeadCast (per-head KV) ○ / DensityKV / DeCoPrune / RefAdapt-DiT / MC-Sparse ◆ | FEB-Cache (Attn) ○ | — | PAB ◆ / FasterCache ○ / CODA (system) ○ / DSTAR (system) ◆ / DiTango (parallel system) ◆ / FlashForward ◆ |
-| **MLP Cache**        | FORA (MLP) ◆ | — | — | — | — | FEB-Cache (MLP) ◆ | — | CODA (system) ○ |
-| **Fine-Grained**     | — | Chipmunk ◆ | — | — | ToCa / DuCa / FastCache / ClusCa / HetCache / AccelAes / DiffSparse / FIS-DiT / HSA / JiT / ToPi / TAP / FlashDiff (region) / Kaleido (channel, within-step reuse) / OmniCache (token+frame) ◆ / GeoCache / RegionCache / Carnator ◆ | — | — | MoECa (MoE branch) ○ |
+| **Step Cache** | DeepCache / FORA / ECAD ◆ / GPH ◆ | TeaCache / FBCache / MagCache / EasyCache / ERTACache / ProCache / ScalingCache / SenCache / AdaCorrection / SoftCap / ACID / OnlineCache ◆ / BAG / GCache / EpaCache / DriveCache / MORCA ◆ / CCache ◆ / D3-Cache ○ | — | TaylorSeer / HiCache / AB-Cache / FoCa / SpeCa / DisCa / SVD-Cache / MeanCache / Spectrum / PrediT / LESA / RFC / L2P-Cache / LearniBridge / FeatFix / RACER ◆ / LinCa / ChebBooster / BaryCache / GP-Refiner / HybridFF / SpectralCache (World Models) ◆ / D3-Cache / FastLayered ◆ | — | — | — | FasterCache ○ / Chorus (inter-req) ○ / CachedSearch (test-time search) ○ / EchoCache (cross-modal) ○ / WorldDynCache ○ / AutoTarget / Unexpired Plan / ParaAnya ◆ / ScoutCache ○ |
+| **Block Cache** | Δ-DiT ◆ / SCR ◆ | Cache Me if You Can / BlockDance / TimeMask ◆ | DBCache / Skip-DiT / HarmoniCa / ProfilingDiT / GoCache / DiffSparse / SODA / EVO / **LayerCache** ◆ / ManifoldCache ◆ | FeatFix (block-level 精确校正) ○ / Koopman Observers ◆ / CH-Cache ◆ | — | — | — | BWCache ○ / X-Cache (AR-chunk) ○ / PreciseCache ○ / SyncCache ○ / OmniCache ○ |
+| **Attention Cache** | T-GATE ◆ | — | — | — | DSTAR (sparse attn reuse) ○ / DiTango (partition) ○ / HeadCast (per-head KV) ○ / DensityKV / DeCoPrune / RefAdapt-DiT / MC-Sparse ◆ / ScoutCache / GuideCache ○ | FEB-Cache (Attn) ○ | — | PAB ◆ / FasterCache ○ / CODA (system) ○ / DSTAR (system) ◆ / DiTango (parallel system) ◆ / FlashForward ◆ / LRQ-Cache (storage) ○ |
+| **MLP Cache** | FORA (MLP) ◆ | — | — | — | — | FEB-Cache (MLP) ◆ | — | CODA (system) ○ / LRQ-Cache (storage) ○ |
+| **Fine-Grained** | — | Chipmunk ◆ | — | TORE ◆ | ToCa / DuCa / FastCache / ClusCa / HetCache / AccelAes / DiffSparse / FIS-DiT / HSA / JiT / ToPi / TAP / FlashDiff (region) / Kaleido (channel, within-step reuse) / OmniCache (token+frame) ◆ / GeoCache / RegionCache / Carnator ◆ / GuideCache / ScoutCache ○ | — | — | MoECa (MoE branch) ○ / TileCache (serving) ○ |
 | **Frequency Band**   | — | — | — | FreqCa (高频预测) ○ / Spectrum ○ | — | FreqCa / SeaCache / FEB-Cache / E²-CRF / **SpectralCache** ◆ | — | **SpectralCache** ○ |
-| **CFG Branch**       | — | — | — | — | — | FasterCache (CFG+freq) ○ | CFG-Cache ◆ / RA-CFGCache ◆ | — |
-| **Residual**         | Δ-DiT ◆ | Chipmunk / ERTACache ○ | **LayerCache** (JVP) ◆ | AB-Cache / FoCa / HiCache / HyCa / GoCache / SVD-Cache / MeanCache / PrediT / L2P-Cache / LearniBridge / FeatFix / RACER ◆ | — | — | — | SyncCache ○ / WorldDynCache ○ / WAMachine ◆ |
+| **CFG Branch** | — | — | — | — | — | FasterCache (CFG+freq) ○ | CFG-Cache ◆ / RA-CFGCache ◆ / GuideCache ◆ | — |
+| **Residual** | Δ-DiT ◆ | Chipmunk / ERTACache ○ | **LayerCache** (JVP) ◆ | AB-Cache / FoCa / HiCache / HyCa / GoCache / SVD-Cache / MeanCache / PrediT / L2P-Cache / LearniBridge / FeatFix / RACER ◆ / CalibCache / TORE ◆ | — | — | — | SyncCache ○ / WorldDynCache ○ / WAMachine ◆ |
 
 > **怎么读这张表**：
 > - 横向看：一个调度策略下都有哪些缓存 / 复用粒度的代表。
 > - 纵向看：同一粒度下不同调度思路的演化。
 > - **LayerCache** 同时命中 *Block / Residual* 粒度 + *Layer-Adaptive / Predictive* 策略（所以在 Hybrid 意义上是"层粒度 + 预测"）。
 > - **SpectralCache (World Models)**（2610.02660）预测的是 SVD 奇异谱，归 Predictive；与本仓库原有 2603.05315 同名但不同方法，不合并。
+> - **CH-Cache** 融合两种 block feature 预测并控制刷新预算；**D3-Cache / FastLayered** 预测整步输出 velocity；**TORE** 对全模型 residual 做 token 级选阶，不能只因都属于预测方法而混同缓存对象。
+> - **LRQ-Cache** 改变已有缓存的存储表示，沿用基础方法的调度；矩阵中的 Hybrid 标记表示其组合关系，不表示它提出了独立调度器。**TileCache** 的服务调度同样是额外维度，详见 §3.10 / §5。
 > - **SpectralCache** 同时命中 *Frequency Band* 粒度 + *Frequency-Aware / Hybrid* 策略。
 > - **Kaleido** 是同一 timestep 内的 partial-result reuse（non-CTC），与传统 cross-timestep feature cache 互补。**DSTAR** 的 sparse attention reuse、**DiTango** 的 partition state reuse、**HeadCast** 的 per-head KV 通路同属"非纯 cross-timestep"的复用轴。
 > - **FeatFix / RACER** 都不新造预测器，而是改"预测结果怎么用"：FeatFix 在稀疏站点用精确输出整块重置 draft 残差，RACER 用双 forecast 的分歧度决定信任多少并在危险步刷新 —— 可视为预测类方法的**误差控制层**。
@@ -616,6 +648,11 @@ Awesome-Dit-Cache
 * **SoftCache** (2026-10)：[arXiv 2610.22369](https://arxiv.org/abs/2610.22369) · [project page](https://malnick.net/softcache)。把传统二值 refresh/reuse 改为由阈值 headroom 控制的 soft step size，允许采样跳到原网格之外；FLUX、HunyuanVideo、Wan2.1 报告 3.5–6.9×。
 * **AlignCache** (2026-10)：[jiangjyjy/AlignCache](https://github.com/jiangjyjy/AlignCache) · [arXiv 2610.16545](https://arxiv.org/abs/2610.16545)。按去噪阶段分配独立阈值，用 counterfactual CFG-level error 的 EMA 在线校准，再叠加带 momentum 的 draft synthesis。
 * **FreezePlan** (2026-10)：[arXiv 2610.34177](https://arxiv.org/abs/2610.34177)。在 Qwen-Image-2.1 编辑中先冻结未改变区域，再把预算交给保守 step cache；预注册测试 5.05×，29.8 dB PSNR。
+
+* **CCache / Conformal Cache** (2026-11-27)：
+  * 论文：[Conformal Cache: Reliable Proxy-Discrepancy Caching for Fast Generative Inference](https://arxiv.org/abs/2611.37574)
+  * 简介：针对轻量 proxy 低估真实缓存误差、导致 stale feature 被错误复用的问题，以 split conformal prediction 校准 proxy–oracle signed gap 的单侧上界，并在线调整风险水平。可叠加 TeaCache / DiCache，实验覆盖 FLUX.1-dev 与 Wan2.1-1.3B / 14B，主要比较相近加速比下的质量。
+  * 条件与代码：生成模型权重不变，但需要校准样本；有限校准集和自适应轨迹不构成无条件的整条轨迹质量保证。[Wu-Wenxiao/CCache](https://github.com/Wu-Wenxiao/CCache) 是论文声明地址，2026-12-01 公开访问返回 404。
 
 ### 3.3 Layer-Adaptive（深度自适应）
 
@@ -795,6 +832,26 @@ Awesome-Dit-Cache
 * **IdealCache** (NeurIPS 2026)：[arXiv 2611.10340](https://arxiv.org/abs/2611.10340)。从候选结果构造 per-input ideal trajectories，在轨迹图上做受约束最短路 schedule search；Qwen-Image / Edit / HunyuanVideo 分别报告 6.35× / 5.84× / 4.32×。
 * **FADE** (NeurIPS 2026)：[arXiv 2611.10514](https://arxiv.org/abs/2611.10514) · [project page](https://youngkinlon.github.io/fade-project-page/)。以分数阶 Mittag–Leffler operator 描述非平稳 latent dynamics，并用跨样本稳定的多维 LUT 做在线参数检索。
 
+* **CalibCache** (2026-11-18)：
+  * 论文：[CalibCache: Cache-to-Full Feature Dynamics Calibration for Diffusion Transformers](https://arxiv.org/abs/2611.25296)
+  * 简介：对每种采样设置使用一对 full / naive-cache 轨迹，通过中心化最小二乘拟合 feature acceleration（二阶有限差分）的标量映射，按时步与计算分支分组、在层和 token 间共享。在线只在缓存区间的首个 cache step 校正 residual 并写回复用缓冲，无额外 full-network evaluation。
+  * 结果与条件：FLUX.1-dev 在 20 步、N=5 下，相对 TaylorSeer 的 LPIPS 由 0.563 降至 0.429，相对 full compute 达 2.86× **去噪阶段**加速；不含文本编码、VAE 解码和离线准备。另测 Qwen-Image / DiT-XL/2。属于离线校准，不是免校准方法；未找到官方代码链接。
+
+* **D3-Cache** (2026-11-19)：
+  * 论文：[D3-Cache: Accelerating Diffusion Models with Dynamic Mode Decomposition](https://arxiv.org/abs/2611.25689)
+  * 简介：对短历史中的精确 velocity 做 Dynamic Mode Decomposition，只预测 scheduler 消费的输出，避免逐层保留高阶 feature history。每次 full step 比较预测与实际输出，用 horizon-aware gate 调整后续连续跳步长度。
+  * 结果与条件：FLUX.1-dev、HiDream-I1-full、HunyuanVideo、Wan2.1-T2V-1.3B 保留原生 50 步 schedule / solver，报告 2.6–3.8× latency speedup；共享 history length 和 risk tolerance，无需训练或逐模型离线校准曲线。未找到官方代码链接。
+
+* **CH-Cache** (2026-11-27)：
+  * 论文：[CH-Cache: Horizon-Aware Chebyshev-Hermite Feature Fusion for Training-Free Diffusion Acceleration](https://arxiv.org/abs/2611.37217)
+  * 简介：组合 Chebyshev 与 Hermite 两个 feature forecaster，按预测跨度维护融合权重，并用已有 full step 的误差反馈在线更新。选定中间层的双预测分歧触发 refresh-and-repay，在保持目标 NFE 的前提下移动重算位置；缓存步预测最后缓存 block 的输出后继续原 output head。
+  * 结果与条件：FLUX.1-dev 在 NFE=10 时比 RACER PSNR +0.57 dB，另在 SD3.5-Large 比较五档预算。training-free 不代表无配置：实现包含 warmup、信号层和开发轨迹上的阈值校准；高保真不保证文字、细纹理或几何完全一致。未找到官方代码链接。
+
+* **FastLayered** (2026-11-29)：
+  * 论文：[FastLayered: Training-Free Acceleration for Image-to-Layer Generation via Composite-Guided Velocity Calibration](https://arxiv.org/abs/2611.39707)
+  * 简介：针对图层分解中相邻 velocity 增量常呈方向负相关、直接趋势外推不稳定的问题，用输入图像 latent 作为近似端点预测 composite velocity；各输出图层以最近两次精确 velocity 预测方向，再由 composite velocity 的相对幅值变化校准大小。
+  * 结果与条件：Qwen-Image-Layered 在 Crello / Figma 上最高 5.44×，基线为 50 步，主实验输出四个 RGBA 层。同 schedule 比较更好的分层与合成质量，不代表同等质量的任意层数均有该加速比。未找到官方代码链接。
+
 ### 3.5 Fine-Grained / Granularity（token / region / channel）
 
 在 **token / region / channel** 维度决定哪些局部单元重算、复用旧状态或共享 partial result。
@@ -890,6 +947,13 @@ Awesome-Dit-Cache
   * 论文：[arXiv 2610.06801](https://arxiv.org/abs/2610.06801)
   * 简介：缓存 query grouping、由 exact attention probability 得到的 KV 索引与 dense–sparse attention residual，并跨时步复用；按 tile 组织相似 query 以适配 GPU 执行。相对 dense attention，MiniMax-H3-Base denoising 1.80×、3D asset generation 2.32×；收录原因是跨步 metadata / residual reuse，而非仅 sparse kernel。
 
+* **TORE** (2026-11-25)：
+  * 论文：[TORE: Token-Wise Taylor Order Selection via Decomposed Residual Error Estimation for Diffusion Acceleration](https://arxiv.org/abs/2611.34261)
+  * 简介：避免用浅层 proxy 上偏好的阶数直接预测全模型 residual。将 Taylor 预测误差拆为截断误差与有限差分导数误差，从缓存的 residual history 估计两部分，为即将到来的 cache steps 预选 token 级阶数。无需额外训练。
+  * 结果：FLUX.1-dev 4.31×、Wan2.1 4.18× latency speedup；高阶历史仍有存储与计算开销。未找到官方代码链接。
+
+* **GuideCache** → 见 §3.7（token 级 guidance 误差选择与双分支局部重算）。
+
 ### 3.6 Frequency-Aware（频域类）
 
 在**频率维度**区分高低频特征的不同时序行为。
@@ -936,6 +1000,11 @@ Awesome-Dit-Cache
   * 地址：[yiming-l21/RA-CFGCache](https://github.com/yiming-l21/RA-CFGCache)（核验于 2026-10-08）
   * 论文：[arXiv 2609.36433](https://arxiv.org/abs/2609.36433)
   * 简介：用 CFG coefficients 与离线校准的 cross-branch error alignment 合成 guided risk，再用传播先验按时步重加权；在线阈值决定两分支联合刷新或复用。兼容 TeaCache / DiCache / MagCache 风格 proxy，需要离线校准；arXiv comment 写有 NeurIPS 2026，此处未据此断言接收。
+
+* **GuideCache** (2026-11-19)：
+  * 论文：[Text Lives in the Guidance: Preventing Silent Text Rewriting in Cached Diffusion Transformers](https://arxiv.org/abs/2611.25382)
+  * 简介：观察到缓存可能改变图中文字，而 ImageReward / CLIP Score 未明显下降。将预测拆成 unconditional shared part 与 guidance term，按 token 的预估 guidance 误差挑选局部重算对象；选中 token 在 conditional / unconditional 两条分支均重算，其他 token 提供缓存 K/V 上下文。
+  * 结果与限制：在 Z-Image / Qwen-Image 上，约 2.4× **FLOPs 缩减**配置恢复 full-compute 级 prompt fidelity；这不等于每个字符准确率都恢复到基线，也不是 latency 倍数。依赖显式双分支 CFG，不适用于 guidance-distilled 模型。评测应同时看 OCR 文字准确率与图像保真度；未找到官方代码链接。
 
 ### 3.8 Video DiT Cache（视频专用）
 
@@ -1035,6 +1104,19 @@ Awesome-Dit-Cache
 * **WAMachine / AutoTarget / Unexpired Plan** → 见 3.9（状态适配 / 对象选择 / policy guard）
 * **MC-Sparse / DensityKV / DeCoPrune / RefAdapt-DiT** → 见 3.5（metadata / 历史 KV / reference 复用）
 
+* **ScoutCache** (2026-11-16)：
+  * 论文：[ScoutCache: Efficient Few-Step Autoregressive Video Diffusion via Conditional Readout and Selective Caching](https://arxiv.org/abs/2611.21038)
+  * 简介：联合优化三项开销：CDR 用浅层变化与已知噪声变化估计中间去噪更新；ORHR 按 attention 输出扰动为不同层 / head 分配历史 KV 读取预算；CCSC 兼顾内容信息与空间覆盖，选择构建 cache 的 token。
+  * 结果：Self-Forcing / LongLive 上最高 2.28× / 1.86×，使用 VBench 与 MovieGen 评测，无需修改预训练参数。未找到官方代码链接。
+
+* **LRQ-Cache** (2026-11-24)：
+  * 论文：[LRQ-Cache: Compressing Feature Caches in Video Diffusion via Low-Rank Approximation and Quantization](https://arxiv.org/abs/2611.32345)
+  * 简介：压缩缓存状态本身，用低秩因子与量化表示保存已有 feature cache，复用时重建，沿用 TeaCache / TaylorSeer / ScalingCache 的缓存机制。目标是消除长视频预测缓存的显存瓶颈，不是单独改变去噪调度或量化模型权重。
+  * 结果与口径：HunyuanVideo / Wan2.1 的预测缓存持久状态缩小 42–71×，降至 2.3–4.9 GiB；相对 **CPU-offloaded native caches** 达 2.7–5.9×。TeaCache 的 VBench 差异在 0.25 个百分点内，但部分 Wan2.1 预测缓存配置下降可达 3.5 个百分点，较高 rank 可缓解。未找到官方代码链接。
+
+* **D3-Cache** → 见 §3.4（图像 / 视频通用的输出 velocity 预测）。
+* **TORE** → 见 §3.5（覆盖 Wan2.1 的 token 级 Taylor 选阶）。
+
 ### 3.9 Hybrid / Multi-Dimensional（混合类）
 
 组合多个轴（time × layer × frequency × CFG × token / region / channel × system）的混合方法。
@@ -1117,23 +1199,33 @@ Awesome-Dit-Cache
 
 * **SAKURA** (2026-10)：[arXiv 2610.29733](https://arxiv.org/abs/2610.29733)。面向手机端私有图像编辑，把可复用 attention KV 放在云端，按网络带宽选择 token-importance-aware 压缩表示，并与端侧重建和执行流水重叠；端到端延迟最高降低到原来的约 1/3，缓存存储减少 3.06×。
 
+* **TileCache** (2026-11-15)：
+  * 论文：[TileCache: Serving Multi-Round Diffusion Image Editing with Compressed Activation Caches](https://arxiv.org/abs/2611.20246)
+  * 简介：为多轮图像编辑保留压缩的中间激活，支持后续 masked edit 选择性复用，并以 compression-informed scheduler 平衡初次生成与编辑请求。优化包含 cache 构建、存储、读取和请求调度。
+  * 结果与口径：覆盖 FLUX.2 base、distilled FLUX.2、Qwen-Image-Edit。在 4×H100、70% 编辑请求的服务配置下，相对论文基线，90% SLO attainment 时可承载请求到达率 >2×；编辑请求完成快 2.4–4.5×、初次生成快 1.3–2.2×。这些包含服务调度收益，不能解释为每次 DiT forward 的单卡加速；未找到官方代码链接。
+
 ## 4. 测评
 
 ### 4.1 常用评测指标
 
 | 类别 | 指标 | 含义 |
 |------|------|------|
-| 加速 | **Speedup** | 相对无 cache 的 wall-clock 加速比 |
+| 加速 | **Speedup** | 相对明确指定基线的 wall-clock 加速比；标注是否含 VAE、offload、排队或多卡收益 |
 | 加速 | **Latency / step** | 单步推理时延 |
 | 服务 | **Request Completion Time (RCT) ↓** | 含排队、调度与执行的请求完成时间 |
 | 服务 | **Throughput ↑** | 单位时间完成的请求数 |
 | 计算 | **FLOPs / Compute Reduction ↑** | 被 cache / reuse 消除的理论或实测计算量 |
+| 计算 | **NFE ↓** | 实际完整模型评估次数；相同 NFE 不保证相同 wall-clock latency |
+| 存储 | **Persistent Cache / Peak VRAM ↓** | 分别报告持久缓存字节与整体峰值显存，压缩比不等于延迟加速比 |
+| 服务 | **SLO Attainment ↑** | 满足请求时延目标的比例；同时报告可承载到达率与编辑请求占比 |
 | 能效 | **Energy Saving / Efficiency ↑** | 基线能耗与方案能耗之比，或单位能量吞吐收益 |
 | 像素级 | **PSNR ↑** | 峰值信噪比（vs. 无 cache 输出）|
 | 结构级 | **SSIM ↑** | 结构相似度 |
 | 感知级 | **LPIPS ↓** | 感知距离（AlexNet/VGG）|
 | 分布级 | **FID ↓** | Frechet Inception Distance |
 | 文图对齐 | **CLIP-Score ↑** | text-image 对齐 |
+| 文字 | **OCR Word Accuracy / Prompt Fidelity ↑** | 检查目标文字是否仍正确；不能由 CLIP / ImageReward 或全图 PSNR 替代 |
+| 图层 | **RGB L1 ↓ / Alpha Soft IoU ↑** | 对齐输出层与 GT 后检查颜色和透明度；另报告合成重建 PSNR / LPIPS |
 | 控制 | **Closed-loop task success / Observation-to-action latency** | Diffusion Policy / WAM 的任务成功率与控制时延 |
 | 长程记忆 | **CMBench recall** | AR 视频的 Reappear / Revisit 信息保留，配历史 KV 容量报告 |
 | 多视角 | **MV-LPIPS / MV-PSNR** | 跨视角纹理的一致性与保真度 |
@@ -1143,9 +1235,11 @@ Awesome-Dit-Cache
 
 ### 4.2 基线模型
 
-**图像**：SD 1.5 / SDXL / PixArt-α / PixArt-Σ / FLUX.1-dev / FLUX.1-schnell / SD3 / Qwen-Image / Z-Image / LongCat-Image / Lumina-Next / DiT-MoE
+**图像**：SD 1.5 / SDXL / PixArt-α / PixArt-Σ / FLUX.1-dev / FLUX.1-schnell / FLUX.2 / HiDream-I1-full / SD3 / SD3.5-Large / Qwen-Image / Qwen-Image-Edit / Z-Image / LongCat-Image / Lumina-Next / DiT-MoE
 
-**视频**：Open-Sora / Open-Sora-Plan / Latte / CogVideoX / HunyuanVideo / HunyuanVideo-Avatar / Wan2.1 / Wan2.2 / Wan-S2V / LTX-Video / LTX-2 / Mochi / Vchitect-2.0 / TurboDiffusion / MAGI-1 / SkyReels-V2 / Cosmos-Predict2.5
+**图层分解**：Qwen-Image-Layered（FastLayered 主实验为四个 RGBA 输出层）
+
+**视频**：Open-Sora / Open-Sora-Plan / Latte / CogVideoX / HunyuanVideo / HunyuanVideo-Avatar / Wan2.1 / Wan2.2 / Wan-S2V / LTX-Video / LTX-2 / Mochi / Vchitect-2.0 / TurboDiffusion / MAGI-1 / SkyReels-V2 / Cosmos-Predict2.5 / Self-Forcing / LongLive
 
 **音频**：Stable Audio Open
 
@@ -1161,6 +1255,8 @@ Awesome-Dit-Cache
 | **OneIG-Bench** | 统一图像生成评测 | - |
 | **[CMBench](https://github.com/DeCoPrune/CMBench)** | AR 视频长程 Reappear / Revisit 记忆评测 | [Dataset](https://huggingface.co/datasets/Aoraku/CMBench) |
 | **AudioCaps** | 文生音频 FD / KL / CLAP 评测 | [audiocaps.github.io](https://audiocaps.github.io/) |
+| **LongText-Bench** | 缓存加速下的文字准确率与 prompt fidelity；按论文 OCR / matching protocol 报告 | [GuideCache 评测说明](https://arxiv.org/html/2611.25382) |
+| **Crello / Figma（ReDesign 测试集）** | 图层分解与合成重建；区分逐层 GT 指标与全图重建指标 | [FastLayered 评测说明](https://arxiv.org/abs/2611.39707) |
 
 ## 5. 工程、系统与硬件
 
@@ -1180,11 +1276,14 @@ Awesome-Dit-Cache
 | **[DSTAR](https://arxiv.org/abs/2607.15846)** | 算法-硬件协同（未开源，MICRO 2026） | 空间 + 时间冗余联合削减：差分激活细粒度混合精度量化 + sparse attention reuse + 专用加速器；7 类 DiT 上 vs. A100 最高 7.33× / 41.89× energy，vs. SOTA accelerator 2.54× / 3.68×，无精度损失 |
 | **[DiTango](https://arxiv.org/abs/2607.15650)** | 并行推理系统（未开源） | Context-Parallel × selective attention state reuse；anchor-guided planner + state-centric runtime，多节点 1.9× 端到端 / 3.2× attention，近线性扩展 |
 | **[Phantom](https://arxiv.org/abs/2611.06019)** | 时序 cache 加速器 | 以 adjacent-timestep differential sparsity 识别 outlier tokens，只更新 outlier 并在 systolic array 上复用 temporal cache；论文报告平均 4.0× speedup、5.5× energy saving |
+| **[LRQ-Cache](https://arxiv.org/abs/2611.32345)** | feature-cache 存储压缩 | 低秩量化因子存储与按需重建；保留原缓存机制，报告压缩比与相对 CPU offload 的延迟收益；未找到官方代码链接 |
+| **[TileCache](https://arxiv.org/abs/2611.20246)** | 多轮图像编辑服务 | 压缩激活复用 + compression-informed scheduling；按 SLO、请求到达率及编辑 / 初次生成完成时间衡量；未找到官方代码链接 |
 
 ## 6. 相关综述
 
-* **A Survey on Cache Methods in Diffusion Models: Toward Efficient Multi-Modal Generation** ([arXiv 2510.19755](https://arxiv.org/abs/2510.19755)) — 2025 年 10 月，目前最全最新的 cache 综述，将方法分为 static / timestep-adaptive / layer-adaptive / predictive / hybrid 五大类。
+* **A Survey on Cache Methods in Diffusion Models: Toward Efficient Multi-Modal Generation** ([arXiv 2510.19755](https://arxiv.org/abs/2510.19755)) — 2025 年 10 月的 cache 专题综述，将方法分为 static / timestep-adaptive / layer-adaptive / predictive / hybrid 五大类。
 * **Efficient Diffusion Models: A Comprehensive Survey** — 覆盖量化、蒸馏、cache、并行等全方向加速。
+* **Accelerating Inference in Diffusion and Flow-Matching Models: A Cross-Task Survey from Sampling to System Execution** ([arXiv 2611.40667](https://arxiv.org/abs/2611.40667)) — 2026-11-30，覆盖 300 余项工作，将采样、稀疏注意力、缓存复用、压缩低精度与系统执行放在同一框架，强调任务差异、组合误差和端到端计时边界；作为相关综述收录，不扩展本仓库方法主表的边界。
 
 ## Star History
 
