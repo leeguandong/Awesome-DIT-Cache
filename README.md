@@ -18,7 +18,7 @@ Awesome-Dit-Cache
 
 同时也欢迎大家贡献本项目未收录的论文、开源实现。提供新的仓库信息请发起 PR，并按照本项目的格式提供仓库链接、arXiv 编号、会议、简介等信息，感谢～
 
-> **最近核验：2026-12-01**。本次新增首次提交于 2026-11-15 至 2026-11-29 的 **10 篇** cache / reuse 工作：FastLayered、CH-Cache、CCache、TORE、D3-Cache、GuideCache、CalibCache、ScoutCache、LRQ-Cache、TileCache；另补一篇 11 月 30 日的跨任务加速综述。覆盖图层速度预测、误差校准、文字保真、少步 AR 视频及缓存压缩服务。论文日期、代码状态、适用条件与指标口径见 [本次检索记录](docs/research-update-2026-12-01.md)；[上一轮记录](docs/research-update-2026-11-15.md)保留历史核验结果。
+> **最近核验：2026-12-26**。本次新增首次提交于 2026-12-01 至 2026-12-21 的 **15 篇** cache / reuse 工作：HintCache、LoopCache、AutoCache、LiteCa、REVE、FRESH、AVCache、DuoCache、RACE、CoLE、PACE、PRICE、OptLoop、HoltSeer、Policy Forcing。重点覆盖事后校正、传播风险调度、频域相位 anchor、跨模态缓存、缓存显存压缩和自动策略搜索。论文日期、代码状态、适用条件与指标口径见 [本次检索记录](docs/research-update-2026-12-26.md)；[2026-12-01 记录](docs/research-update-2026-12-01.md)与[2026-11-15 记录](docs/research-update-2026-11-15.md)保留历史核验结果。
 
 ## About
 
@@ -67,6 +67,7 @@ Awesome-Dit-Cache
   - [3.8 Video DiT Cache（视频专用）](#38-video-dit-cache视频专用)
   - [3.9 Hybrid / Multi-Dimensional（混合类）](#39-hybrid--multi-dimensional混合类)
   - [3.10 Service-Level Cache（跨请求 / 区域调度）](#310-service-level-cache跨请求--区域调度)
+  - [3.11 2026-12-26 新增工作](#311-2026-12-26-新增工作)
 - [4. 测评](#4-测评)
   - [4.1 常用评测指标](#41-常用评测指标)
   - [4.2 基线模型](#42-基线模型)
@@ -230,10 +231,27 @@ Awesome-Dit-Cache
 | **CH-Cache** | 2026 preprint | FLUX.1-dev / SD3.5-Large | Chebyshev–Hermite fusion + budgeted refresh | 等 NFE 保真度提升；FLUX NFE=10 比 RACER PSNR +0.57 dB | [2611.37217](https://arxiv.org/abs/2611.37217) | 未找到官方代码链接 |
 | **CCache / Conformal Cache** | 2026 preprint | FLUX.1-dev / Wan2.1-1.3B / Wan2.1-14B | Conformal proxy-error calibration + adaptive refresh | 相近加速比下改善质量；需校准样本 | [2611.37574](https://arxiv.org/abs/2611.37574) | [Wu-Wenxiao/CCache](https://github.com/Wu-Wenxiao/CCache)（声明地址，公开访问 404） |
 | **FastLayered** | 2026 preprint | Qwen-Image-Layered | Composite-guided layer-velocity calibration | 最高 5.44×（相对 50 步，主实验输出 4 层） | [2611.39707](https://arxiv.org/abs/2611.39707) | 未找到官方代码链接 |
+| **HintCache / HINT** | 2026 preprint | Image / Video Diffusion | Hindsight integration + step cache | 最高 7×；HINT 额外时间 ≤1.4% | [2612.02624](https://arxiv.org/abs/2612.02624) | 未找到官方代码链接 |
+| **LoopCache** | 2026 preprint | Looped-DiT | Adaptive warm-up + drift-corrected velocity cache | 3.5× / 4.8× 下保持原平均分数 >99% | [2612.02451](https://arxiv.org/abs/2612.02451) | [wrecklong/LoopCache](https://github.com/wrecklong/LoopCache) |
+| **AutoCache** | 2026 preprint | Qwen-Image-2.1 / FLUX3 / Wan2.1 | Offline LLM policy search | 1.99–3.14× | [2612.03856](https://arxiv.org/abs/2612.03856) | 论文称将开源，链接待补 |
+| **LiteCa** | 2026 preprint | DiT | AdaLN low-rank cache + test-time correction | 缓存显存 ↓90–99% | [2612.06318](https://arxiv.org/abs/2612.06318) | [samynhn/LiteCa](https://github.com/samynhn/LiteCa) |
+| **REVE** | 2026 preprint | Image Editing DiT | Region-aware velocity reuse / extrapolation | 2.54–2.73× | [2612.07412](https://arxiv.org/abs/2612.07412) | 未找到官方代码链接 |
+| **FRESH** | 2026 preprint | Wan2.1 / HunyuanVideo / MiniMax-H3 | Head-wise refresh + residual shrinking | 1.47–1.71× denoising；PSNR +1.02–2.41 dB vs. MC-Sparse | [2612.08694](https://arxiv.org/abs/2612.08694) | 未找到官方代码链接 |
+| **AVCache** | 2026 preprint | LTX-2 / Ovi | Cross-modal audio-video cache | 视频流选择性缓存，保持音视频条件与同步 | [2612.11383](https://arxiv.org/abs/2612.11383) | 未找到官方代码链接 |
+| **DuoCache** | 2026 preprint | Image / Video Diffusion | Sparse evaluation grid + multistep integration | 在线按 velocity drift 选 evaluation nodes | [2612.19733](https://arxiv.org/abs/2612.19733) | 未找到官方代码链接 |
+| **RACE** | 2026 preprint | FLUX.1-dev / Wan2.1 / HunyuanVideo / MiniMax-H3 | Refresh-anchored forecast + integral correction | 论文报告 SOTA latency–fidelity trade-off | [2612.21869](https://arxiv.org/abs/2612.21869) | [ysng123/RACE](https://github.com/ysng123/RACE) |
+| **CoLE** | 2026 preprint | Wan2.1 / CogVideoX / Wan2.2 | Coordinated learned + evolved policy | 5.91–6.59×；VBench drop <0.2 | [2612.05037](https://arxiv.org/abs/2612.05037) | [Atsusawa/CoLE](https://github.com/Atsusawa/CoLE) |
+| **PACE** | 2026 preprint | FLUX.1-dev / SiT / Wan2.1 / HunyuanVideo | Phase-dispersion-aware anchor schedule | 视频同延迟相对 SeaCache PSNR +6.5–13.6 dB | [2612.29356](https://arxiv.org/abs/2612.29356) | 未找到官方代码链接 |
+| **PRICE** | 2026 preprint | FLUX.1-dev / Qwen-Image / Wan2.1 | Propagation-risk-informed exact-budget schedule | 5.24× / 6.87× / 3.49× | [2612.33015](https://arxiv.org/abs/2612.33015) | [Westlake-AGI-Lab/PRICE](https://github.com/Westlake-AGI-Lab/PRICE) |
+| **OptLoop** | 2026 preprint | Looped-DiT / Surjo-Image / SDXSv3 | Offline DP over step skip × loop count | full depth 4.1×；紧预算最高 10× | [2612.28420](https://arxiv.org/abs/2612.28420) | 未找到官方代码链接 |
+| **HoltSeer** | 2026 preprint | FLUX.1-dev / Qwen-Image / Wan2.1 | Exponential-smoothing cache forecast | 大 cache 间隔下提高 reference fidelity | [2612.34558](https://arxiv.org/abs/2612.34558) | [Alibaba-VELLDEPTH/HoltSeer](https://github.com/Alibaba-VELLDEPTH/HoltSeer) |
+| **Policy Forcing** | 2026 preprint | Autoregressive Video Diffusion | Learned frame-KV masking policy | 改善长视频时间一致性并支持跨生成器迁移 | [2612.03240](https://arxiv.org/abs/2612.03240) | 未找到官方代码链接 |
 
 > 备注：算法类数字为各论文所报告配置，质量损失与比较基线需结合各条目阅读，未在本仓库复现；FlashDiff 的 RCT 包含在线排队/调度收益；Kaleido 基于 16nm RTL / cycle-level 仿真，CODA 基于 RTX 4090 profiling + Ramulator / NMP RTL 建模，DSTAR 基于专用加速器实现与 A100 / SOTA accelerator 对比，均非实芯片测量；DiTango 的加速比来自多节点并行系统端到端测量。这几类数字不能与单卡算法 latency 直接横比。CachedSearch 的数字是 test-time search **预算-收益**口径，不是单次生成延迟。`未开源`状态核验于 **2026-07-19**；2026Q3 新增条目的代码仓库核验于 **2026-08-08**（当时 RACER / EVO / HeadCast 已公开，EchoCache 尚未公开）；**2026-10-08** 复查确认 EchoCache 已公开实现。2026-10-08 新增的 28 篇条目的代码状态按当日 GitHub 公共元数据与文件树核验；“项目占位 / 空仓库 / 404”均不等于已发布实现。无统一倍数者保留为定性结果，不由 FLOPs / compute reduction 推算 wall-clock speedup。
 
 > **2026-12-01 增补口径**：本轮 10 篇的代码状态以当日论文全文与公开仓库检索为准；未找到官方链接不等于代码不存在，CCache 的声明地址返回 404。CH-Cache 比较固定 NFE 下的保真度，GuideCache 的约 2.4× 指 FLOPs 缩减，LRQ-Cache 同时报告缓存压缩和相对 CPU offload 的 latency，TileCache 报告多请求服务收益；不可混为同一加速排名。CCache / CalibCache 无需更新生成模型权重，但需要离线校准。
+
+> **2026-12-26 增补口径**：本轮优先收录直接以 cache / reuse / forecast 为主要贡献的工作。HintCache、RACE 属于“刷新后校正”；PACE、PRICE 把调度目标从局部 feature 差异扩展到频域相位或下游传播风险；AVCache、FRESH、LiteCa 分别处理跨模态耦合、refresh 预算和 cache 显存。CoLE、AutoCache、Policy Forcing 含离线学习或策略搜索，不能标为零配置 training-free。CacheFlow、Draft the Gap、StudentProbe、TES-Attn、HyLin、REPRISE、TideCache、CausalCache 与 PipeKV 的边界说明见 [本次检索记录](docs/research-update-2026-12-26.md)。
 
 ### 1.2 演化时间线
 
@@ -270,6 +288,8 @@ Awesome-Dit-Cache
 2026Q4  Phantom / PreSTP / ReelCache / IdealCache / FADE / MG-Cache (硬件时序 cache / 时空 token / KV 管理 / 理想轨迹 / 分数阶预测 / 多粒度)
 2026Q4  TileCache / ScoutCache / CalibCache / GuideCache             (跨轮缓存服务 / 少步 AR 三路复用 / 二阶差分校准 / CFG 文字保护)
 2026Q4  D3-Cache / LRQ-Cache / TORE / CH-Cache / CCache / FastLayered (DMD 速度预测 / 缓存压缩 / token 选阶 / 双基融合 / conformal 校准 / 图层速度校准)
+2026Q4  HintCache / RACE / PACE / PRICE / DuoCache / FRESH            (事后积分校正 / refresh anchor / 相位调度 / 传播风险 / 稀疏 evaluation grid / residual refresh)
+2026Q4  LiteCa / AVCache / AutoCache / CoLE / HoltSeer / LoopCache    (低秩缓存 / 音视频耦合 / 自动策略搜索 / 联合策略演化 / 指数平滑预测 / loop-guided cache)
 ```
 
 ## 2. 按缓存 / 复用粒度分类（What is cached or reused）
@@ -1203,6 +1223,27 @@ Awesome-Dit-Cache
   * 论文：[TileCache: Serving Multi-Round Diffusion Image Editing with Compressed Activation Caches](https://arxiv.org/abs/2611.20246)
   * 简介：为多轮图像编辑保留压缩的中间激活，支持后续 masked edit 选择性复用，并以 compression-informed scheduler 平衡初次生成与编辑请求。优化包含 cache 构建、存储、读取和请求调度。
   * 结果与口径：覆盖 FLUX.2 base、distilled FLUX.2、Qwen-Image-Edit。在 4×H100、70% 编辑请求的服务配置下，相对论文基线，90% SLO attainment 时可承载请求到达率 >2×；编辑请求完成快 2.4–4.5×、初次生成快 1.3–2.2×。这些包含服务调度收益，不能解释为每次 DiT forward 的单卡加速；未找到官方代码链接。
+
+### 3.11 2026-12-26 新增工作
+
+本轮新增方法按“误差控制、调度、缓存表示、模态/系统适配”归纳如下；完整检索证据和边界说明见 [2026-12-26 检索记录](docs/research-update-2026-12-26.md)。
+
+| 方法 | 核心机制 | 适用范围 |
+|------|---------|---------|
+| **HintCache / HINT** | 后续 full output 到达后，对已经跳过的区间做 hindsight integration；可作为任意 step cache 的校正层 | Image / Video Diffusion |
+| **RACE** | refresh step 同时作为后续 velocity forecast 的 anchor 和前一段状态偏移的积分校正点 | FLUX / Wan / HunyuanVideo / MiniMax-H3 |
+| **DuoCache** | 在线按 velocity drift 选择稀疏 evaluation grid，并让 solver 的多步历史与真实 evaluation nodes 对齐 | Image / Video Diffusion |
+| **PACE** | 离线校准 clean-signal 的频域 phase-dispersion profile，按累计质量等分放置 anchors | Image / Video DiT |
+| **PRICE** | 估计局部误差经 solver 和剩余轨迹传播后的最终风险，在精确 reuse quota 下动态分配 full steps | FLUX / Qwen-Image / Wan2.1 |
+| **FRESH** | probe 估计 head-wise residual reuse error，按共享 refresh budget 刷新；同时用当前 cluster mean 缩小 residual | Video DiT sparse attention |
+| **LiteCa** | 仅保存 AdaLN modulation 的低秩表示，并用 test-time correction 补偿 forecast 误差 | DiT |
+| **AVCache** | audio stream 每步计算，video stream 选择性缓存；保留关键 V2A residual 和 fast-changing tokens | Audio-Video DiT |
+| **REVE** | edit region 做 velocity extrapolation，非编辑区域复用 velocity，并随 denoising 阶段调整混合权重 | Image Editing DiT |
+| **AutoCache** | 离线 LLM agent 搜索 state signal 与 full/reuse 决策规则，部署时不再调用 LLM | Image / Video Diffusion |
+| **CoLE** | 先学习 state-conditioned controller，再离线演化联合 resolution、sparse attention、prediction reuse 程序 | Video DiT |
+| **HoltSeer** | 用 exponential smoothing 的 level/trend 状态递归预测稀疏 cache interval 中的 feature | Image / Video DiT |
+| **LoopCache / OptLoop** | LoopCache 用 loop update 决定 warm-up 结束并缓存 drift-corrected velocity；OptLoop 用离线 DP 联合分配 skip step 与 loop count | Looped-DiT |
+| **Policy Forcing** | 把历史 frame-KV 屏蔽建模为 MDP，用反事实比较学习逐步保留哪些历史帧 | AR Video Diffusion |
 
 ## 4. 测评
 
